@@ -1,5 +1,5 @@
-const version='cabinet-950fc55b36b4a274'
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./app.webmanifest'])).then(()=>self.skipWaiting()))
+const version='cabinet-f074a89688efa0b6'
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./app.webmanifest'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
  const url=new URL(e.request.url)
